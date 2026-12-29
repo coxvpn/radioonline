@@ -8,6 +8,7 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import ir.radioonline.app.R
 import ir.radioonline.app.data.Station
 import ir.radioonline.app.databinding.ItemStationBinding
@@ -82,20 +83,34 @@ class StationAdapter(
                 context.resources.getDimensionPixelSize(R.dimen.stroke_normal)
             }
 
-            binding.ivLeading.setImageResource(R.drawable.ic_radio)
-            binding.ivLeading.imageTintList = ColorStateList.valueOf(
-                ContextCompat.getColor(
-                    context,
-                    if (isCurrent) R.color.accent else R.color.text_secondary
-                )
+            val leadingColor = ContextCompat.getColor(
+                context,
+                if (isCurrent) R.color.accent else R.color.text_secondary
             )
-
-            if (isCurrent && isPlaying) {
-                binding.ivLeading.alpha = 1f
-            } else if (isCurrent) {
-                binding.ivLeading.alpha = 0.75f
+            if (station.logoUrl.isNotBlank()) {
+                val density = context.resources.displayMetrics.density
+                val logoPad = (2 * density).toInt()
+                binding.ivLeading.setPadding(logoPad, logoPad, logoPad, logoPad)
+                binding.ivLeading.imageTintList = null
+                binding.ivLeading.clipToOutline = true
+                binding.ivLeading.load(station.logoUrl) {
+                    placeholder(R.drawable.ic_radio)
+                    error(R.drawable.ic_radio)
+                    fallback(R.drawable.ic_radio)
+                    crossfade(true)
+                }
             } else {
-                binding.ivLeading.alpha = 1f
+                val iconPad = (9 * context.resources.displayMetrics.density).toInt()
+                binding.ivLeading.setPadding(iconPad, iconPad, iconPad, iconPad)
+                binding.ivLeading.clipToOutline = false
+                binding.ivLeading.setImageResource(R.drawable.ic_radio)
+                binding.ivLeading.imageTintList = ColorStateList.valueOf(leadingColor)
+            }
+
+            binding.ivLeading.alpha = when {
+                isCurrent && isPlaying -> 1f
+                isCurrent -> 0.75f
+                else -> 1f
             }
 
             binding.btnFavorite.setImageResource(

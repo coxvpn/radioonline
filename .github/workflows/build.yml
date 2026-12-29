@@ -39,19 +39,19 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-      - name: Publish APK to GitHub Release v1.0.0
+      - name: Publish APK to GitHub Release v1.1.0
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk RadioOnline-1.0.0.apk
-          NOTES="اپ اندروید رادیو آنلاین؛ پخش زنده‌ی ۲۶ ایستگاه رادیویی ایرانی در ۵ دسته، با جستجو، برگزیده‌ها، افزودن ایستگاه دلخواه و پخش در پس‌زمینه."
-          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v1.0.0 RadioOnline-1.0.0.apk --repo "$GITHUB_REPOSITORY" --clobber
+          cp app/build/outputs/apk/debug/app-debug.apk RadioOnline-1.1.0.apk
+          NOTES="اپ اندروید رادیو آنلاین؛ پخش زنده‌ی ۱۶ شبکه‌ی رسمی رادیو ایران (ایران‌صدا / صداوسیما) در ۴ دسته‌ی خبر و گفتگو، موسیقی و سرگرمی، مذهبی، ورزش و سلامت؛ با جستجو، برگزیده‌ها، افزودن ایستگاه دلخواه و پخش در پس‌زمینه."
+          if gh release view v1.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.1.0 RadioOnline-1.1.0.apk --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create v1.0.0 RadioOnline-1.0.0.apk \
+            gh release create v1.1.0 RadioOnline-1.1.0.apk \
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
-              --title "رادیو آنلاین 1.0.0" \
+              --title "رادیو آنلاین 1.1.0" \
               --notes "$NOTES"
           fi
