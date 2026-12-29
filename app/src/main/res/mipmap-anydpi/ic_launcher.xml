@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy launcher icon (API 24-25). API 26+ uses mipmap-anydpi-v26/ic_launcher.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#0F1E2E"
+        android:pathData="M26,4 H82 A22,22 0 0,1 104,26 V82 A22,22 0 0,1 82,104 H26 A22,22 0 0,1 4,82 V26 A22,22 0 0,1 26,4 Z"
+        android:strokeColor="#263142"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="#22D3A6"
+        android:pathData="M49,58a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42.5,48.4 A15,15 0 0,1 65.5,48.4"
+        android:strokeColor="#F3F6FA"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34.1,41.3 A26,26 0 0,1 73.9,41.3"
+        android:strokeColor="#F3F6FA"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+</vector>

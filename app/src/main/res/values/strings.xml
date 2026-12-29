@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">رادیو آنلاین</string>
+    <string name="app_subtitle">پخش زنده‌ی رادیوهای ایرانی</string>
+
+    <!-- Search and list -->
+    <string name="search_hint">جستجوی ایستگاه…</string>
+    <string name="empty_favorites">هنوز ایستگاهی به برگزیده‌ها اضافه نکرده‌اید. روی ستاره‌ی هر ایستگاه بزنید.</string>
+    <string name="empty_custom">هنوز ایستگاهی اضافه نکرده‌اید. با دکمه‌ی + ایستگاه دلخواه خود را بسازید.</string>
+    <string name="empty_search">ایستگاهی با این نام پیدا نشد.</string>
+    <string name="empty_default">ایستگاهی برای نمایش نیست.</string>
+
+    <!-- Player bar -->
+    <string name="no_station_title">ایستگاهی انتخاب نشده</string>
+    <string name="no_station_status">از فهرست یک ایستگاه را برای پخش انتخاب کنید</string>
+    <string name="status_buffering">در حال بارگذاری…</string>
+    <string name="status_playing">در حال پخش زنده</string>
+    <string name="status_paused">متوقف شده</string>
+    <string name="status_ready_to_play">برای پخش دکمه‌ی پخش را بزنید</string>
+    <string name="error_network">اتصال به ایستگاه برقرار نشد. اینترنت را بررسی کنید.</string>
+    <string name="error_format">قالب این پخش پشتیبانی نمی‌شود.</string>
+    <string name="error_playback">پخش این ایستگاه ممکن نیست.</string>
+    <string name="player_not_ready">پخش‌کننده هنوز آماده نیست. یک لحظه بعد دوباره امتحان کنید.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_add_station">افزودن ایستگاه</string>
+    <string name="cd_play">پخش</string>
+    <string name="cd_pause">توقف</string>
+    <string name="cd_retry">تلاش دوباره</string>
+    <string name="cd_mute">قطع صدا</string>
+    <string name="cd_unmute">وصل صدا</string>
+    <string name="cd_add_favorite">افزودن به برگزیده‌ها</string>
+    <string name="cd_remove_favorite">حذف از برگزیده‌ها</string>
+    <string name="cd_delete_station">حذف ایستگاه</string>
+
+    <!-- Add / delete station dialog -->
+    <string name="add_station_title">افزودن ایستگاه</string>
+    <string name="add_station_name_hint">نام ایستگاه</string>
+    <string name="add_station_url_hint">نشانی پخش (https://…)</string>
+    <string name="add_station_url_help">نشانی باید با https:// یا http:// شروع شود و به یک پخش زنده وصل باشد.</string>
+    <string name="cancel">انصراف</string>
+    <string name="add">افزودن</string>
+    <string name="delete">حذف</string>
+    <string name="error_name_required">نام ایستگاه را وارد کنید.</string>
+    <string name="error_url_required">نشانی پخش را وارد کنید.</string>
+    <string name="error_url_scheme">نشانی باید با https:// یا http:// شروع شود.</string>
+    <string name="error_url_invalid">نشانی معتبر نیست.</string>
+    <string name="station_added">ایستگاه «%1$s» اضافه شد</string>
+    <string name="delete_station_title">حذف ایستگاه</string>
+    <string name="delete_station_message">ایستگاه «%1$s» حذف شود؟</string>
+</resources>
