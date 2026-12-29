@@ -209,7 +209,7 @@ class MainActivity : AppCompatActivity() {
         )
         val chipText = ColorStateList(
             arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-            arrayOf(onAccent, textPrimary)
+            intArrayOf(onAccent, textPrimary)
         )
 
         val chips = listOf(
