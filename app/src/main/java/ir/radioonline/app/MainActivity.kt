@@ -209,7 +209,7 @@ class MainActivity : AppCompatActivity() {
         )
         val chipText = ColorStateList(
             arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-            intArrayOf(onAccent, textPrimary)
+            arrayOf(onAccent, textPrimary)
         )
 
         val chips = listOf(
@@ -410,16 +410,19 @@ class MainActivity : AppCompatActivity() {
         hasError = false
         lastError = null
 
+        val metadata = MediaMetadata.Builder()
+            .setTitle(station.name)
+            .setArtist("رادیو آنلاین")
+            .setAlbumTitle(station.category.title)
+            .apply {
+                if (station.logoUrl.isNotBlank()) setArtworkUri(Uri.parse(station.logoUrl))
+            }
+            .build()
+
         val item = MediaItem.Builder()
             .setMediaId(station.id)
             .setUri(station.url)
-            .setMediaMetadata(
-                MediaMetadata.Builder()
-                    .setTitle(station.name)
-                    .setArtist("رادیو آنلاین")
-                    .setAlbumTitle(station.category.title)
-                    .build()
-            )
+            .setMediaMetadata(metadata)
             .build()
 
         c.setMediaItem(item)
